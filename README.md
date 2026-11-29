@@ -1,62 +1,95 @@
-# Welcome to your Expo app 👋
+# Nodo
 
-## Demo de migración Flutter → React Native
+Ecosistema digital para el Sistema de Innovación de la Universidad del Norte. Reúne en una aplicación móvil la publicación de ideas, la búsqueda de colaboradores, la formación de equipos y el seguimiento de proyectos estudiantiles.
 
-Video demostrativo de la migración: [Ver demo en YouTube](https://youtu.be/kWH3qlGzkGY)
+## Demo
 
-> Reemplaza `https://youtu.be/kWH3qlGzkGY` por el enlace del video antes de entregar el repositorio.
+[![Demo de Nodo](https://img.youtube.com/vi/kWH3qlGzkGY/maxresdefault.jpg)](https://www.youtube.com/watch?feature=shared&v=kWH3qlGzkGY)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+[Ver demo en YouTube](https://www.youtube.com/watch?feature=shared&v=kWH3qlGzkGY)
 
-## Get started
+## Qué resuelve
 
-1. Install dependencies
+Los estudiantes no tienen un canal centralizado para dar a conocer sus ideas ni para encontrar personas con las habilidades que necesitan. Quienes quieren participar tampoco ven con claridad los proyectos disponibles, sus requisitos y los cupos. Nodo concentra esa información y acompaña el recorrido desde la exploración hasta la colaboración del equipo.
+
+El catálogo se puede explorar sin iniciar sesión. Publicar, postularse, chatear y registrar avances requiere autenticación.
+
+## Equipo
+
+Taller de Diseño de Interacción y Programación Móvil, Universidad del Norte.
+
+**Diseño:** Valery Bravo Londoño y Camilo Andrés Darce Hamburger.
+
+**Ingeniería:** Carlos Alberto Arango Mejia, Carlos Andrés Galvis Pajaro, Esteban David Arnedo Dadul y Andrés Felipe Monserrat Ardila.
+
+## Funciones
+
+- Catálogo con búsqueda, filtros por categoría y fichas de proyecto.
+- Creación, edición y ocultamiento de iniciativas, con habilidades requeridas y cupos.
+- Postulación, aceptación y rechazo de solicitudes.
+- Estados del proyecto: Idea, En desarrollo y Cerrado.
+- Chat del equipo, bitácora de avances y notificaciones internas.
+- Perfil con los proyectos del usuario.
+
+El líder administra solicitudes y cambios de estado. Los integrantes aceptados pueden comunicarse y registrar avances.
+
+## Stack
+
+- React Native con Expo y TypeScript
+- Expo Router para la navegación
+- Roble para autenticación y persistencia
+
+## Cómo ejecutarlo
+
+1. Instala las dependencias:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Copia la configuración de entorno:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   En Windows PowerShell:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Las variables usan el prefijo `EXPO_PUBLIC_` y apuntan al contrato de Roble del proyecto. Los valores de `.env.example` son los de la sesión de invitado del catálogo.
+
+3. Inicia la aplicación:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Desde la salida de Expo puedes abrir un development build, un emulador de Android, el simulador de iOS o Expo Go. También están disponibles:
 
 ```bash
-npm run reset-project
+npm run android
+npm run ios
+npm run web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+La app necesita conexión a internet para autenticarse y persistir datos en Roble.
 
-### Other setup steps
+## Verificación
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm test
+npm run lint
+```
 
-## Learn more
+`npm test` ejecuta las pruebas de aplicación, sesión, límites de arquitectura, repositorios y presentación.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Documentación
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- [Pieza de comunicación](docs/pieza%20de%20comunicacion.md)
+- [Protocolo e informe de validación](docs/Protocolo%20e%20informe%20de%20validacion.md)
+- Migraciones y scripts de diagnóstico de Roble en `docs/`
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Repositorio: https://github.com/Carlosam7/Nodo-react-native
